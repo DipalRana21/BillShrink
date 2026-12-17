@@ -58,7 +58,7 @@ describe("cost engine", () => {
   });
 
   it("invents no savings for an already-efficient setup (only the flat 20% commit applies)", () => {
-    const r = analyseLine({ ...base, modelId: "groq-gpt-oss-20b", task: "classification", quality: "cheapest", avgInputTokens: 500, avgOutputTokens: 50 });
+    const r = analyseLine({ ...base, modelId: "claude-haiku-5-5", task: "classification", quality: "cheapest", avgInputTokens: 500, avgOutputTokens: 50 });
     expect(r.levers.downgrade).toBe(0);
     expect(r.levers.routing).toBe(0);
     expect(r.levers.caching).toBe(0);
@@ -84,6 +84,12 @@ describe("cost engine", () => {
     const ds = getModel("deepseek-flash");
     expect(lineCost(ds, 1000, 1000, 500, 0, 1, { caching: false, batch: true })).toBeCloseTo(
       lineCost(ds, 1000, 1000, 500, 0, 1, { caching: false, batch: false }), 10);
+  });
+
+  it("never recommends a basic-tier (tier 4) model, even when it is the cheapest", () => {
+    const r = analyseLine({ ...base, modelId: "gpt-4o", task: "classification", quality: "cheapest" });
+    expect(getModel(r.recommendedModelId).tier).toBeLessThanOrEqual(3);
+    expect(r.routedModelId === null || getModel(r.routedModelId).tier === 3).toBe(true);
   });
 
   it("applies the flat 20% committed-capacity discount last", () => {

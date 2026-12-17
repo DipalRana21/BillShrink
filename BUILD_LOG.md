@@ -1,0 +1,22 @@
+# Build Log
+
+## Day 1 — 2026-12-15
+**Hours worked:** 0.5
+**Shipped today:** Received the assignment at 4:46 PM IST. Read the full brief and listed the six MVP features and all required deliverables. Chose the name "BillShrink".
+**Learned:** The first review is automated, so exact file names matter. Only the plain-English intake may use an LLM; the cost engine must be deterministic.
+**Stuck on:** The first version of the brief I had was missing the project section, so I could not tell what to build until I got the full PDF.
+**Tomorrow:** Scaffold the app, deploy it, and ask people who pay for LLM APIs for interviews.
+
+## Day 2 — 2026-12-16
+**Hours worked:** 2
+**Shipped today:** Scaffolded Next.js (App Router, TypeScript, Tailwind) and deployed it to Vercel. Sent interview requests to developers I know and got replies from two of them (full stack developer and backend developer).
+**Learned:** Both said they would not trust a savings number without a real comparison, and both are worried about sharing API keys or private prompts.
+**Stuck on:** Finding people who pay for LLM APIs. I could only reach two on the first day.
+**Tomorrow:** Add CI, the required doc stubs, and service accounts (Supabase, Gemini, Brevo). Start pricing research.
+
+## Day 3 — 2026-12-17
+**Hours worked:** X
+**Shipped today:** Added the documentation stubs, a GitHub Actions workflow (lint, typecheck, test) and created Supabase, Gemini and Brevo accounts. Completed the third customer interview (cloud/DevOps engineer). Researched official pricing pages for six providers (OpenAI, Anthropic, Google, Mistral, DeepSeek, Groq) and recorded them in PRICING_SOURCES.md. Built the cost engine with ordered levers and 14 tests.
+**Learned:** Official pricing differs from third-party sites (Mistral Large 4 was listed at about twice the official price). Some discounts don't stack: Groq's batch and cache discounts are exclusive.
+**Stuck on:** Three prices (Mistral batch, Groq cache, Groq batch) are not confirmed on official pages, so they are marked UNVERIFIED.
+**Tomorrow:** Write MODEL_TIERS.md with benchmark sources, then build the workload form and results page.

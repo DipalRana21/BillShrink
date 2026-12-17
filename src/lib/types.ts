@@ -1,14 +1,16 @@
 export type Provider = "openai" | "anthropic" | "google" | "mistral" | "deepseek" | "groq";
 export type TaskType = "chat" | "classification" | "summarisation" | "code" | "rag" | "agentic";
 export type QualityRequirement = "frontier" | "good_enough" | "cheapest";
-/** 1 = frontier, 2 = strong, 3 = efficient/small. Lower is better. */
-export type QualityTier = 1 | 2 | 3;
+/** 1 = frontier (AA index >= 58), 2 = strong (45-57.9), 3 = efficient (20-44.9), 4 = basic (< 20, never recommended). Lower is better. */
+export type QualityTier = 1 | 2 | 3 | 4;
 
 export interface ModelPricing {
   id: string;
   provider: Provider;
   label: string;
   tier: QualityTier;
+  /** Artificial Analysis Intelligence Index v5 score, where one is published. Basis for `tier` (see MODEL_TIERS.md). */
+  aaIndex?: number;
   /** Per-task tier overrides, only where we have a source for them (see MODEL_TIERS.md). */
   taskTier?: Partial<Record<TaskType, QualityTier>>;
   /** Legacy models can be selected as "current" but are never recommended. */

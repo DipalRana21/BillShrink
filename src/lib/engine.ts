@@ -76,7 +76,9 @@ function tradeoffText(opt: ModelPricing, current: ModelPricing, line: WorkloadLi
   const t = tierFor(opt, line.task);
   const ct = tierFor(current, line.task);
   const sameProvider = opt.provider === current.provider;
-  const quality = t > ct ? `Tier ${t} vs your tier ${ct}: test on a slice of real traffic first` : `Tier ${t}, same quality class as your current model`;
+  const quality = current.legacy
+    ? `Tier ${t}; your current model is legacy and unscored, so test on a slice of real traffic first`
+    : t > ct ? `Tier ${t} vs your tier ${ct}: test on a slice of real traffic first` : `Tier ${t}, same quality class as your current model`;
   return `${quality}${sameProvider ? "; same provider, easy swap" : "; different provider, needs integration work"}.`;
 }
 
