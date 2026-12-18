@@ -5,7 +5,7 @@ export const taskSchema = z.enum(["chat", "classification", "summarisation", "co
 export const qualitySchema = z.enum(["frontier", "good_enough", "cheapest"]);
 
 export const workloadLineSchema = z.object({
-  id: z.string().min(1).max(40),
+  id: z.string().min(1).max(64),
   label: z.string().max(80).optional(),
   modelId: z.string().refine(isKnownModel, "Unknown model id"),
   requestsPerMonth: z.number().int().min(1).max(10_000_000_000),
