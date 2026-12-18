@@ -20,3 +20,10 @@
 **Learned:** Official pricing differs from third-party sites (Mistral Large 4 was listed at about twice the official price). Some discounts don't stack: Groq's batch and cache discounts are exclusive.
 **Stuck on:** Three prices (Mistral batch, Groq cache, Groq batch) are not confirmed on official pages, so they are marked UNVERIFIED.
 **Tomorrow:** Write MODEL_TIERS.md with benchmark sources, then build the workload form and results page.
+
+## Day 4 — 2026-12-18
+**Hours worked:** X
+**Shipped today:** Added shareable report pages with social preview images, email capture with Brevo, rate limiting and a spam trap. Built the Gemini plain-English intake with schema validation, a fallback to the manual form and a daily cap. Wrote GTM, UNIT_ECONOMICS, METRICS and LANDING_COPY, and added a FAQ to the home page.
+**Learned:** A browser test caught a bug: random ids were longer than my schema allowed, which would have broken Calculate. Re-tiering with benchmark scores showed some open-weight models score far lower than I assumed.
+**Stuck on:** Gemini's structured-output request format differs between doc versions, so I request JSON but rely on my own validation.
+**Tomorrow:** Lighthouse and accessibility fixes, README with screenshots, ARCHITECTURE, RETRO, demo video.
