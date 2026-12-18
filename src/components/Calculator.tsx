@@ -5,13 +5,16 @@ import { analyseWorkload } from "../lib/engine";
 import type { ReportResult, WorkloadLine } from "../lib/types";
 import { ReportView } from "./ReportView";
 import { SaveReport } from "./SaveReport";
-import { WorkloadForm } from "./WorkloadForm";
+import { IntakeBox } from "./IntakeBox";
+import { WorkloadForm, persistLines } from "./WorkloadForm";
+import type { Prefill } from "../lib/intakeClient";
 
 type Result = { report: ReportResult; lines: WorkloadLine[]; shareId: string | "error" | null };
 
 export function Calculator() {
   const [result, setResult] = useState<Result | null>(null);
   const [copied, setCopied] = useState(false);
+  const [prefill, setPrefill] = useState<Prefill | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   async function handleSubmit(lines: WorkloadLine[]) {
@@ -46,7 +49,8 @@ export function Calculator() {
 
   return (
     <div className="space-y-12">
-      <WorkloadForm onSubmit={handleSubmit} />
+      <IntakeBox onFilled={(p) => { persistLines(p.lines); setPrefill(p); }} />
+      <WorkloadForm onSubmit={handleSubmit} prefill={prefill} />
       <div ref={resultsRef} tabIndex={-1} aria-live="polite" className="scroll-mt-6 space-y-10 outline-none">
         {result && <ReportView report={result.report} lines={result.lines} />}
         {result && shareUrl && (
