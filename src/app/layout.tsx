@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "BillShrink: cut your LLM API bill",
-  description: "A platform for an LLM cost optimization",
+  description: "Free calculator that shows how much you can cut from your OpenAI, Anthropic, Gemini, Mistral or DeepSeek bill.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
