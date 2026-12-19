@@ -12,7 +12,8 @@ BillShrink is a free web app that shows an engineer or founder how much of their
 - Results page with the savings waterfall: `docs/screenshot-2-results.png`
 - Shared public report and its link preview: `docs/screenshot-3-share.png`
 - Lighthouse mobile scores (95 / 100 / 100): `docs/screenshot-4-lighthouse.png`
-- **Demo video:** PASTE_YOUR_VIDEO_LINK_HERE
+
+- **Demo video:** https://drive.google.com/file/d/18eEqda9AGYQk0OC7wI90ryyjATdwJ1qh/view?usp=drive_link
 
 ## Quick start
 

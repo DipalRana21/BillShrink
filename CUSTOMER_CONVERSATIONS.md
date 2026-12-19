@@ -43,21 +43,3 @@ He weighs price, quality, latency and reliability, and says he revisits the choi
 **What it changed in BillShrink:** the per-line breakdown became the centre of the results page, so each feature gets its own cost and its own recommendation. Prices show the date they were last checked and link to the official page. A "tell me when prices drop for my stack" signup is the main option for people with little to save.
 
 ---
-
-## 3. Cloud / DevOps engineer (about 1.2 years of experience)
-
-**Company stage:** team using LLMs for internal automation (stage not stated)
-**Approximate monthly LLM spend:** $50-100
-**Stack:** mostly OpenAI, occasionally Gemini, for log analysis, summarising technical documents and a few AI features
-
-His team moved to look at alternatives as usage grew. He sees log analysis as a natural fit for batch pricing but has not optimised caching or batch yet.
-
-**Quotes**
-- "I'd want to know whether that saving is calculated using our actual usage patterns or just standard pricing."
-- "I think it's important to review model choices periodically rather than sticking with one provider."
-- "I'd ideally like to have a centralized dashboard where we can monitor usage across different providers instead of checking each one separately."
-- "I also wouldn't want another monitoring tool that adds complexity without providing much value."
-
-**Most surprising:** his first question about a savings number was where it came from, and his team has several providers to check separately.
-
-**What it changed in BillShrink:** a "How we calculated this" section lists every assumption (cache hit rate, routing share, the flat 20% Meterline discount, the order the levers are applied). A report can hold several lines across different providers, so one page covers the whole stack.
